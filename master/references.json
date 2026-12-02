@@ -37,9 +37,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-11-16 22:41:20 +0000",
-      "hash" : "29c21a7744ff92879907bcba9c4692fe69259f18",
-      "title" : "release notes: 2.36.0 (#16839)"
+      "date" : "2026-12-02 04:01:39 +0000",
+      "hash" : "edcb73734cd2cbecca76dff7c4db28f06cc0522e",
+      "title" : "nix-store: Apply the same hardening to nix-store --serve as nix-daemo\u2026 (#16944)"
     }
   },
   "type" : "branch",

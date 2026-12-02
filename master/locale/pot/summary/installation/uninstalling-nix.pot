@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Nix 2.36.0 Reference Manual\n"
-"POT-Creation-Date: 2026-10-20T13:33:21Z\n"
+"Project-Id-Version: Nix 2.37.0 Reference Manual\n"
+"POT-Creation-Date: 2026-12-02T05:29:40Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,231 +16,249 @@ msgid "Uninstalling Nix"
 msgstr ""
 
 #: source/installation/uninstall.md:3
-msgid "Multi User"
+msgid "Nix Installer"
 msgstr ""
 
 #: source/installation/uninstall.md:5
 msgid ""
-"Removing a [multi-user installation](./installing-binary.md#multi-user-"
-"installation) depends on the operating system."
-msgstr ""
-
-#: source/installation/uninstall.md:7
-msgid "Linux"
-msgstr ""
-
-#: source/installation/uninstall.md:9
-msgid "If you are on Linux with systemd:"
+"If you installed Nix with the [Nix Installer](https://github.com/NixOS/nix-"
+"installer), run:"
 msgstr ""
 
 #: source/installation/uninstall.md:11
+msgid ""
+"The installer reads the installation receipt at `/nix/receipt.json` and "
+"shows the actions it will undo. Confirming removes the Nix installation, "
+"including the Nix store. The instructions below apply to installations made "
+"with the shell installer."
+msgstr ""
+
+#: source/installation/uninstall.md:15
+msgid "Multi User"
+msgstr ""
+
+#: source/installation/uninstall.md:17
+msgid ""
+"Removing a [multi-user installation](./shell-installer.md#multi-user-"
+"installation) depends on the operating system."
+msgstr ""
+
+#: source/installation/uninstall.md:19
+msgid "Linux"
+msgstr ""
+
+#: source/installation/uninstall.md:21
+msgid "If you are on Linux with systemd:"
+msgstr ""
+
+#: source/installation/uninstall.md:23
 msgid "Remove the Nix daemon service:"
 msgstr ""
 
-#: source/installation/uninstall.md:19 source/installation/uninstall.md:53
+#: source/installation/uninstall.md:31 source/installation/uninstall.md:65
 msgid "Remove files created by Nix:"
 msgstr ""
 
-#: source/installation/uninstall.md:25 source/installation/uninstall.md:59
+#: source/installation/uninstall.md:37 source/installation/uninstall.md:71
 msgid "Remove build users and their group:"
 msgstr ""
 
-#: source/installation/uninstall.md:34
+#: source/installation/uninstall.md:46
 msgid "There may also be references to Nix in"
 msgstr ""
 
-#: source/installation/uninstall.md:35
+#: source/installation/uninstall.md:47
 msgid "`/etc/bash.bashrc`"
 msgstr ""
 
-#: source/installation/uninstall.md:36
+#: source/installation/uninstall.md:48
 msgid "`/etc/bashrc`"
 msgstr ""
 
-#: source/installation/uninstall.md:37
+#: source/installation/uninstall.md:49
 msgid "`/etc/profile`"
 msgstr ""
 
-#: source/installation/uninstall.md:38
+#: source/installation/uninstall.md:50
 msgid "`/etc/zsh/zshrc`"
 msgstr ""
 
-#: source/installation/uninstall.md:39
+#: source/installation/uninstall.md:51
 msgid "`/etc/zshrc`"
 msgstr ""
 
-#: source/installation/uninstall.md:41 source/installation/uninstall.md:73
+#: source/installation/uninstall.md:53 source/installation/uninstall.md:85
 msgid "which you may remove."
 msgstr ""
 
-#: source/installation/uninstall.md:43
+#: source/installation/uninstall.md:55
 msgid "FreeBSD"
 msgstr ""
 
-#: source/installation/uninstall.md:45
+#: source/installation/uninstall.md:57
 msgid "Stop and remove the Nix daemon service:"
 msgstr ""
 
-#: source/installation/uninstall.md:68
+#: source/installation/uninstall.md:80
 msgid "There may also be references to Nix in:"
 msgstr ""
 
-#: source/installation/uninstall.md:69
+#: source/installation/uninstall.md:81
 msgid "`/usr/local/etc/bashrc`"
 msgstr ""
 
-#: source/installation/uninstall.md:70
+#: source/installation/uninstall.md:82
 msgid "`/usr/local/etc/zshrc`"
 msgstr ""
 
-#: source/installation/uninstall.md:71
+#: source/installation/uninstall.md:83
 msgid "Shell configuration files in users' home directories"
 msgstr ""
 
-#: source/installation/uninstall.md:75
+#: source/installation/uninstall.md:87
 msgid "macOS"
 msgstr ""
 
-#: source/installation/uninstall.md:77
+#: source/installation/uninstall.md:89
 msgid "**Updating to macOS 15 Sequoia**"
 msgstr ""
 
-#: source/installation/uninstall.md:79
+#: source/installation/uninstall.md:91
 msgid "If you recently updated to macOS 15 Sequoia and are getting"
 msgstr ""
 
-#: source/installation/uninstall.md:83
+#: source/installation/uninstall.md:95
 msgid ""
 "when running Nix commands, refer to GitHub issue [NixOS/nix#10892](https://"
 "github.com/NixOS/nix/issues/10892) for instructions to fix your installation "
 "without reinstalling."
 msgstr ""
 
-#: source/installation/uninstall.md:85
+#: source/installation/uninstall.md:97
 msgid ""
 "If system-wide shell initialisation files haven't been altered since "
 "installing Nix, use the backups made by the installer:"
 msgstr ""
 
-#: source/installation/uninstall.md:93
+#: source/installation/uninstall.md:105
 msgid ""
 "Otherwise, edit `/etc/zshrc`, `/etc/bashrc`, and `/etc/bash.bashrc` to "
 "remove the lines sourcing `nix-daemon.sh`, which should look like this:"
 msgstr ""
 
-#: source/installation/uninstall.md:96
+#: source/installation/uninstall.md:108
 msgid "# Nix\n"
 msgstr ""
 
-#: source/installation/uninstall.md:97 source/installation/uninstall.md:98
+#: source/installation/uninstall.md:109 source/installation/uninstall.md:110
 msgid "'/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'"
 msgstr ""
 
-#: source/installation/uninstall.md:100
+#: source/installation/uninstall.md:112
 msgid "# End Nix\n"
 msgstr ""
 
-#: source/installation/uninstall.md:103
+#: source/installation/uninstall.md:115
 msgid "Stop and remove the Nix daemon services:"
 msgstr ""
 
-#: source/installation/uninstall.md:112
+#: source/installation/uninstall.md:124
 msgid ""
 "This stops the Nix daemon and prevents it from being started next time you "
 "boot the system."
 msgstr ""
 
-#: source/installation/uninstall.md:114
+#: source/installation/uninstall.md:126
 msgid "Remove the `nixbld` group and the `_nixbuildN` users:"
 msgstr ""
 
-#: source/installation/uninstall.md:121
+#: source/installation/uninstall.md:133
 msgid "This will remove all the build users that no longer serve a purpose."
 msgstr ""
 
-#: source/installation/uninstall.md:123
+#: source/installation/uninstall.md:135
 msgid ""
 "Edit fstab using `sudo vifs` to remove the line mounting the Nix Store "
 "volume on `/nix`, which looks like"
 msgstr ""
 
-#: source/installation/uninstall.md:128
+#: source/installation/uninstall.md:140
 msgid "or"
 msgstr ""
 
-#: source/installation/uninstall.md:134
+#: source/installation/uninstall.md:146
 msgid ""
 "by setting the cursor on the respective line using the arrow keys, and "
 "pressing `dd`, and then `:wq` to save the file."
 msgstr ""
 
-#: source/installation/uninstall.md:136
+#: source/installation/uninstall.md:148
 msgid "This will prevent automatic mounting of the Nix Store volume."
 msgstr ""
 
-#: source/installation/uninstall.md:138
+#: source/installation/uninstall.md:150
 msgid ""
 "Edit `/etc/synthetic.conf` to remove the `nix` line. If this is the only "
 "line in the file you can remove it entirely:"
 msgstr ""
 
-#: source/installation/uninstall.md:143
+#: source/installation/uninstall.md:155
 msgid "\"$(cat /etc/synthetic.conf)\""
 msgstr ""
 
-#: source/installation/uninstall.md:143
+#: source/installation/uninstall.md:155
 msgid "\"nix\""
 msgstr ""
 
-#: source/installation/uninstall.md:151
+#: source/installation/uninstall.md:163
 msgid "This will prevent the creation of the empty `/nix` directory."
 msgstr ""
 
-#: source/installation/uninstall.md:153
+#: source/installation/uninstall.md:165
 msgid "Remove the files Nix added to your system, except for the store:"
 msgstr ""
 
-#: source/installation/uninstall.md:160
+#: source/installation/uninstall.md:172
 msgid "Remove the Nix Store volume:"
 msgstr ""
 
-#: source/installation/uninstall.md:166
+#: source/installation/uninstall.md:178
 msgid ""
 "This will remove the Nix Store volume and everything that was added to the "
 "store."
 msgstr ""
 
-#: source/installation/uninstall.md:168
+#: source/installation/uninstall.md:180
 msgid ""
 "If the output indicates that the command couldn't remove the volume, you "
 "should make sure you don't have an _unmounted_ Nix Store volume. Look for a "
 "\"Nix Store\" volume in the output of the following command:"
 msgstr ""
 
-#: source/installation/uninstall.md:175
+#: source/installation/uninstall.md:187
 msgid ""
 "If you _do_ find a \"Nix Store\" volume, delete it by running `diskutil apfs "
 "deleteVolume` with the store volume's `diskXsY` identifier."
 msgstr ""
 
-#: source/installation/uninstall.md:177
+#: source/installation/uninstall.md:189
 msgid ""
 "If you get an error that the volume is in use by the kernel, reboot and "
 "immediately delete the volume before starting any other process."
 msgstr ""
 
-#: source/installation/uninstall.md:179
+#: source/installation/uninstall.md:191
 msgid "**Note**"
 msgstr ""
 
-#: source/installation/uninstall.md:181
+#: source/installation/uninstall.md:193
 msgid ""
 "After you complete the steps here, you will still have an empty `/nix` "
 "directory. This is an expected sign of a successful uninstall. The empty `/"
 "nix` directory will disappear the next time you reboot."
 msgstr ""
 
-#: source/installation/uninstall.md:185
+#: source/installation/uninstall.md:197
 msgid ""
 "You do not have to reboot to finish uninstalling Nix. The uninstall is "
 "complete. macOS (Catalina+) directly controls root directories, and its read-"
@@ -248,18 +266,18 @@ msgid ""
 "mountpoint."
 msgstr ""
 
-#: source/installation/uninstall.md:189
+#: source/installation/uninstall.md:201
 msgid "Single User"
 msgstr ""
 
-#: source/installation/uninstall.md:191
+#: source/installation/uninstall.md:203
 msgid ""
-"To remove a [single-user installation](./installing-binary.md#single-user-"
+"To remove a [single-user installation](./shell-installer.md#single-user-"
 "installation) of Nix, run:"
 msgstr ""
 
-#: source/installation/uninstall.md:196
+#: source/installation/uninstall.md:208
 msgid ""
-"You might also want to manually remove references to Nix from your `~/."
-"profile`."
+"You might also want to manually remove references to Nix from your "
+"`~/.profile`."
 msgstr ""

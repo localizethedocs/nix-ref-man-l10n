@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Nix 2.36.0 Reference Manual\n"
-"POT-Creation-Date: 2026-10-20T13:33:21Z\n"
+"Project-Id-Version: Nix 2.37.0 Reference Manual\n"
+"POT-Creation-Date: 2026-12-02T05:29:41Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -177,8 +177,8 @@ msgstr ""
 
 #: source/release-notes/rl-2.34.md:78
 msgid ""
-"Improved parser error messages [\\#15092](https://github.com/NixOS/nix/"
-"pull/15092)"
+"Improved parser error messages [\\#15092](https://github.com/NixOS/nix/pull/"
+"15092)"
 msgstr ""
 
 #: source/release-notes/rl-2.34.md:80
@@ -347,8 +347,8 @@ msgid ""
 "inputs (e.g. `github:NixOS/nixpkgs`, `https://channels.nixos.org/nixos-25.11/"
 "nixexprs.tar.xz`) now writes git blobs (files) to the `tarball-cache-v2` "
 "repository concurrently, which significantly reduces the wall time for "
-"tarball unpacking (up to ~1.8x faster unpacking for `https://channels.nixos."
-"org/nixos-25.11/nixexprs.tar.xz` in our testing)."
+"tarball unpacking (up to ~1.8x faster unpacking for `https://"
+"channels.nixos.org/nixos-25.11/nixexprs.tar.xz` in our testing)."
 msgstr ""
 
 #: source/release-notes/rl-2.34.md:164
@@ -376,82 +376,104 @@ msgstr ""
 
 #: source/release-notes/rl-2.34.md:177
 msgid ""
+"**Breaking**: New value type `NIX_TYPE_FAILED` for thunks whose evaluation "
+"failed [\\#15286](https://github.com/NixOS/nix/pull/15286)"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:179
+msgid ""
+"Previously, a thunk whose evaluation failed had `nix_get_type()` return "
+"`NIX_TYPE_THUNK`. Now `nix_get_type()` returns `NIX_TYPE_FAILED` for such a "
+"value."
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:182 source/release-notes/rl-2.34.md:200
+msgid "**Resolution**"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:184
+msgid ""
+"C API consumers that check for `NIX_TYPE_THUNK` must also check for "
+"`NIX_TYPE_FAILED`. Forcing it behaves as forcing the thunk did in Nix 2.33 "
+"and earlier, except that an error from a primop is no longer retried unless "
+"it is recoverable. See the next item, \"Errors returned from your primops "
+"are not treated as recoverable by default\"."
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:188
+msgid ""
+"**Breaking**: Errors returned from your primops are not treated as "
+"recoverable by default [\\#13930](https://github.com/NixOS/nix/pull/13930) "
+"[\\#15286](https://github.com/NixOS/nix/pull/15286)"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:190
+msgid "Nix 2.34 by default remembers the error in the thunk that triggered it."
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:192
+msgid "Previously the following sequence of events worked:"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:194
+msgid "Have a thunk that invokes a primop that's defined through the C API"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:195
+msgid "The primop returns an error"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:196
+msgid "Force the thunk again"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:197
+msgid "The primop returns a value"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:198
+msgid "The thunk evaluated successfully"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:202
+msgid ""
+"C API consumers that rely on this must change their recoverable error calls:"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:209
+msgid ""
 "New store API methods [\\#14766](https://github.com/NixOS/nix/pull/14766) "
 "[\\#14768](https://github.com/NixOS/nix/pull/14768)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:179
+#: source/release-notes/rl-2.34.md:211
 msgid "The C API now includes additional methods:"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:181
+#: source/release-notes/rl-2.34.md:213
 msgid ""
 "`nix_store_query_path_from_hash_part()` - Get the full store path given its "
 "hash part"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:182
+#: source/release-notes/rl-2.34.md:214
 msgid ""
 "`nix_store_copy_path()` - Copy a single store path between two stores, "
 "allows repairs and configuring signature checking"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:184
-msgid ""
-"Errors returned from your primops are not treated as recoverable by default "
-"[\\#13930](https://github.com/NixOS/nix/pull/13930) [\\#15286](https://"
-"github.com/NixOS/nix/pull/15286)"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:186
-msgid "Nix 2.34 by default remembers the error in the thunk that triggered it."
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:188
-msgid "Previously the following sequence of events worked:"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:190
-msgid "Have a thunk that invokes a primop that's defined through the C API"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:191
-msgid "The primop returns an error"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:192
-msgid "Force the thunk again"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:193
-msgid "The primop returns a value"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:194
-msgid "The thunk evaluated successfully"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:196
-msgid "**Resolution**"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:198
-msgid ""
-"C API consumers that rely on this must change their recoverable error calls:"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:205
+#: source/release-notes/rl-2.34.md:216
 msgid "Bug fixes"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:207
+#: source/release-notes/rl-2.34.md:218
 msgid ""
 "Avoid dropping ssh connections with `ssh-ng://` stores for store path "
 "copying [\\#14998](https://github.com/NixOS/nix/pull/14998) [\\#6950]"
 "(https://github.com/NixOS/nix/issues/6950)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:209
+#: source/release-notes/rl-2.34.md:220
 msgid ""
 "Due to a bug in how Nix handled Boost.Coroutine2 suspension and resumption, "
 "copying from `ssh-ng://` stores would drop the SSH connection for each "
@@ -459,87 +481,87 @@ msgid ""
 "avoiding multiple SSH/Nix Worker Protocol handshakes."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:211
+#: source/release-notes/rl-2.34.md:222
 msgid ""
 "S3 binary caches now use virtual-hosted-style addressing by default "
 "[\\#15208](https://github.com/NixOS/nix/issues/15208) [\\#15216](https://"
 "github.com/NixOS/nix/pull/15216)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:213
+#: source/release-notes/rl-2.34.md:224
 msgid ""
-"S3 binary caches now use virtual-hosted-style URLs (`https://bucket.s3."
-"region.amazonaws.com/key`) instead of path-style URLs (`https://s3.region."
-"amazonaws.com/bucket/key`) when connecting to standard AWS S3 endpoints. "
-"This enables HTTP/2 multiplexing and fixes TCP connection exhaustion "
-"(TIME_WAIT socket accumulation) under high-concurrency workloads."
+"S3 binary caches now use virtual-hosted-style URLs (`https://"
+"bucket.s3.region.amazonaws.com/key`) instead of path-style URLs (`https://"
+"s3.region.amazonaws.com/bucket/key`) when connecting to standard AWS S3 "
+"endpoints. This enables HTTP/2 multiplexing and fixes TCP connection "
+"exhaustion (TIME_WAIT socket accumulation) under high-concurrency workloads."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:219
+#: source/release-notes/rl-2.34.md:230
 msgid "A new `addressing-style` store option controls this behavior:"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:221
+#: source/release-notes/rl-2.34.md:232
 msgid ""
 "`auto` (default): virtual-hosted-style for standard AWS endpoints, path-"
 "style for custom endpoints."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:223
+#: source/release-notes/rl-2.34.md:234
 msgid "`path`: forces path-style addressing (deprecated by AWS)."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:224
+#: source/release-notes/rl-2.34.md:235
 msgid ""
 "`virtual`: forces virtual-hosted-style addressing (bucket names must not "
 "contain dots)."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:227
+#: source/release-notes/rl-2.34.md:238
 msgid ""
 "Bucket names containing dots (e.g., `my.bucket.name`) automatically fall "
 "back to path-style addressing in `auto` mode, because dotted names create "
 "multi-level subdomains that break TLS wildcard certificate validation."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:231
+#: source/release-notes/rl-2.34.md:242
 msgid "Example using path-style for backwards compatibility:"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:233
+#: source/release-notes/rl-2.34.md:244
 msgid ""
 "```\n"
 "s3://my-bucket/key?region=us-east-1&addressing-style=path\n"
 "```"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:237
+#: source/release-notes/rl-2.34.md:248
 msgid ""
 "Additionally, TCP keep-alive is now enabled on all HTTP connections, "
 "preventing idle connections from being silently dropped by intermediate "
 "network devices (NATs, firewalls, load balancers)."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:241
+#: source/release-notes/rl-2.34.md:252
 msgid ""
 "`nix-prefetch-url --unpack` now properly checks for empty archives [\\#15242]"
 "(https://github.com/NixOS/nix/pull/15242)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:243
+#: source/release-notes/rl-2.34.md:254
 msgid ""
 "Prior versions failed to check for empty archives and would crash with a "
 "`nullptr` dereference when unpacking empty archives. This is now fixed."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:246
+#: source/release-notes/rl-2.34.md:257
 msgid ""
 "Prevent runaway processes when Nix is killed with `SIGKILL` when building in "
-"a local store with build users [\\#15193](https://github.com/NixOS/nix/"
-"pull/15193)"
+"a local store with build users [\\#15193](https://github.com/NixOS/nix/pull/"
+"15193)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:248
+#: source/release-notes/rl-2.34.md:259
 msgid ""
 "When run as root, Nix doesn't run builds via the daemon and is a parent of "
 "the forked build processes. Prior versions of Nix failed to preserve the "
@@ -548,87 +570,87 @@ msgid ""
 "background. This has been fixed."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:250
+#: source/release-notes/rl-2.34.md:261
 msgid ""
 "Fix crash when interrupting `--log-format internal-json` [\\#15335](https://"
 "github.com/NixOS/nix/pull/15335)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:252
+#: source/release-notes/rl-2.34.md:263
 msgid ""
 "Pressing Ctrl-C during `--log-format internal-json` (used by [nix-output-"
 "monitor](https://github.com/maralorn/nix-output-monitor)) no longer causes a "
 "spurious \"Nix crashed. This is a bug.\" report."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:254
+#: source/release-notes/rl-2.34.md:265
 msgid ""
 "Fix percent-encoding in `file://` and `local://` store URIs [\\#15280]"
 "(https://github.com/NixOS/nix/pull/15280)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:256
+#: source/release-notes/rl-2.34.md:267
 msgid ""
 "Store URIs with special characters like `+` in the path (e.g. `file:///tmp/"
 "a+b`) no longer incorrectly create percent-encoded directories (e.g. `/tmp/"
 "a%2Bb`)."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:258
+#: source/release-notes/rl-2.34.md:269
 msgid ""
 "Fix crash during tab completion in `nix repl` [\\#15255](https://github.com/"
 "NixOS/nix/pull/15255)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:260
+#: source/release-notes/rl-2.34.md:271
 msgid ""
 "Fix \"Too many open files\" on macOS [\\#15205](https://github.com/NixOS/nix/"
 "pull/15205)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:262
+#: source/release-notes/rl-2.34.md:273
 msgid ""
 "Nix now raises the open file soft limit to the hard limit at startup, fixing "
 "\"Too many open files\" errors on macOS where the default soft limit is low."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:264
+#: source/release-notes/rl-2.34.md:275
 msgid ""
 "`nix develop` no longer fails when `inputs.nixpkgs` has `flake = false` "
 "[\\#15175](https://github.com/NixOS/nix/pull/15175)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:266
+#: source/release-notes/rl-2.34.md:277
 msgid ""
-"`builtins.flakeRefToString` no longer fails with \"attribute is a "
-"thunk\" [\\#15160](https://github.com/NixOS/nix/pull/15160)"
+"`builtins.flakeRefToString` no longer fails with \"attribute is a thunk\" "
+"[\\#15160](https://github.com/NixOS/nix/pull/15160)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:268
+#: source/release-notes/rl-2.34.md:279
 msgid ""
 "Fix `QueryPathInfo` throwing on invalid paths in the daemon [\\#15134]"
 "(https://github.com/NixOS/nix/pull/15134)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:270
+#: source/release-notes/rl-2.34.md:281
 msgid ""
 "`nix-store --generate-binary-cache-key` now fsyncs key files to prevent "
 "corruption [\\#15107](https://github.com/NixOS/nix/pull/15107)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:272
+#: source/release-notes/rl-2.34.md:283
 msgid ""
 "Fix `build-hook` setting in `nix.conf` being ignored [\\#15083](https://"
 "github.com/NixOS/nix/pull/15083)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:274
+#: source/release-notes/rl-2.34.md:285
 msgid ""
 "Fix empty error messages when builds are cancelled due to a dependency "
 "failure [\\#14972](https://github.com/NixOS/nix/pull/14972)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:276
+#: source/release-notes/rl-2.34.md:287
 msgid ""
 "When a build fails without `--keep-going`, other in-progress builds are "
 "cancelled. Previously, these cancelled builds were incorrectly reported as "
@@ -636,18 +658,18 @@ msgid ""
 "callers such as `nix flake check`."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:278
+#: source/release-notes/rl-2.34.md:289
 msgid "Miscellaneous changes"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:280
+#: source/release-notes/rl-2.34.md:291
 msgid ""
 "Content-Encoding decompression is now handled by libcurl [\\#14324](https://"
 "github.com/NixOS/nix/issues/14324) [\\#15336](https://github.com/NixOS/nix/"
 "pull/15336)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:282
+#: source/release-notes/rl-2.34.md:293
 msgid ""
 "Transparent decompression of HTTP downloads specifying `Content-Encoding` "
 "header now uses libcurl. This adds support for previously advertised, but "
@@ -657,7 +679,7 @@ msgid ""
 "be sent by compliant servers."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:285
+#: source/release-notes/rl-2.34.md:296
 msgid ""
 "`br`, `zstd`, `gzip` continue to be supported. Distro packaging should "
 "ensure that the `libcurl` dependency is linked against required libraries to "
@@ -666,19 +688,19 @@ msgid ""
 "decompression](https://github.com/curl/curl/issues/16280)."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:287
+#: source/release-notes/rl-2.34.md:298
 msgid ""
 "Static builds now support S3 features (`libstore:s3-aws-auth` meson option) "
 "[\\#15076](https://github.com/NixOS/nix/pull/15076)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:289
+#: source/release-notes/rl-2.34.md:300
 msgid ""
 "Improved package-related error messages [\\#15349](https://github.com/NixOS/"
 "nix/pull/15349)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:291
+#: source/release-notes/rl-2.34.md:302
 msgid ""
 "Store path context is now rendered in the user-facing `hash^out` format "
 "instead of the internal `!out!hash` format. A misleading error message in "
@@ -686,231 +708,231 @@ msgid ""
 "fixed."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:294
+#: source/release-notes/rl-2.34.md:305
 msgid ""
-"Improved error message for empty derivation files [\\#15298](https://github."
-"com/NixOS/nix/pull/15298)"
+"Improved error message for empty derivation files [\\#15298](https://"
+"github.com/NixOS/nix/pull/15298)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:296
+#: source/release-notes/rl-2.34.md:307
 msgid ""
 "Parsing an empty `.drv` file (e.g. due to store corruption after an unclean "
 "shutdown) now produces a clear error message instead of the cryptic "
 "`expected string 'D'`."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:298
+#: source/release-notes/rl-2.34.md:309
 msgid ""
 "Relative `file:` paths for tarballs are now rejected with a clear error "
 "[\\#14983](https://github.com/NixOS/nix/pull/14983)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:300
+#: source/release-notes/rl-2.34.md:311
 msgid ""
 "Continued progress on the Windows port, including build fixes, CI "
 "improvements, and platform abstractions."
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:302
+#: source/release-notes/rl-2.34.md:313
 msgid ""
 "Nix docker images are now uploaded to [GHCR](https://github.com/NixOS/nix/"
 "pkgs/container/nix) as part of the release process"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:304
+#: source/release-notes/rl-2.34.md:315
 msgid ""
 "Historically, only pre-release builds of `amd64` docker images have been "
 "uploaded to ghcr.io with the `latest` tag pointing to the last built image "
-"from `master` branch. This has been fixed and going forward, <https://github."
-"com/NixOS/nix/pkgs/container/nix> will include the same images as <https://"
-"hub.docker.com/r/nixos/nix/> that are built by [Hydra](https://hydra.nixos."
-"org/project/nix) for [arm64](https://hydra.nixos.org/job/nix/"
-"maintenance-2.34/dockerImage.aarch64-linux) and [amd64](https://hydra.nixos."
-"org/job/nix/maintenance-2.34/dockerImage.x86_64-linux). Pre-release versions "
-"are no longer pushed to the registry."
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:306
-msgid "Contributors"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:308
-msgid "This release was made possible by the following 43 contributors:"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:310
-msgid "Taeer Bar-Yam [**(@Radvendii)**](https://github.com/Radvendii)"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:311
-msgid "Sergei Zimmerman [**(@xokdvium)**](https://github.com/xokdvium)"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:312
-msgid "Jörg Thalheim [**(@Mic92)**](https://github.com/Mic92)"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:313
-msgid "Graham Dennis [**(@GrahamDennis)**](https://github.com/GrahamDennis)"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:314
-msgid "Damien Diederen [**(@ztzg)**](https://github.com/ztzg)"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:315
-msgid "koberbe-jh [**(@koberbe-jh)**](https://github.com/koberbe-jh)"
-msgstr ""
-
-#: source/release-notes/rl-2.34.md:316
-msgid "Robert Hensing [**(@roberth)**](https://github.com/roberth)"
+"from `master` branch. This has been fixed and going forward, <https://"
+"github.com/NixOS/nix/pkgs/container/nix> will include the same images as "
+"<https://hub.docker.com/r/nixos/nix/> that are built by [Hydra](https://"
+"hydra.nixos.org/project/nix) for [arm64](https://hydra.nixos.org/job/nix/"
+"maintenance-2.34/dockerImage.aarch64-linux) and [amd64](https://"
+"hydra.nixos.org/job/nix/maintenance-2.34/dockerImage.x86_64-linux). Pre-"
+"release versions are no longer pushed to the registry."
 msgstr ""
 
 #: source/release-notes/rl-2.34.md:317
+msgid "Contributors"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:319
+msgid "This release was made possible by the following 43 contributors:"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:321
+msgid "Taeer Bar-Yam [**(@Radvendii)**](https://github.com/Radvendii)"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:322
+msgid "Sergei Zimmerman [**(@xokdvium)**](https://github.com/xokdvium)"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:323
+msgid "Jörg Thalheim [**(@Mic92)**](https://github.com/Mic92)"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:324
+msgid "Graham Dennis [**(@GrahamDennis)**](https://github.com/GrahamDennis)"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:325
+msgid "Damien Diederen [**(@ztzg)**](https://github.com/ztzg)"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:326
+msgid "koberbe-jh [**(@koberbe-jh)**](https://github.com/koberbe-jh)"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:327
+msgid "Robert Hensing [**(@roberth)**](https://github.com/roberth)"
+msgstr ""
+
+#: source/release-notes/rl-2.34.md:328
 msgid "Bouke van der Bijl [**(@bouk)**](https://github.com/bouk)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:318
+#: source/release-notes/rl-2.34.md:329
 msgid ""
 "Lisanna Dettwyler [**(@lisanna-dettwyler)**](https://github.com/lisanna-"
 "dettwyler)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:319
+#: source/release-notes/rl-2.34.md:330
 msgid "kiara [**(@KiaraGrouwstra)**](https://github.com/KiaraGrouwstra)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:320
+#: source/release-notes/rl-2.34.md:331
 msgid "Side Effect [**(@YawKar)**](https://github.com/YawKar)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:321
+#: source/release-notes/rl-2.34.md:332
 msgid "dram [**(@dramforever)**](https://github.com/dramforever)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:322
+#: source/release-notes/rl-2.34.md:333
 msgid "tomf [**(@tomfitzhenry)**](https://github.com/tomfitzhenry)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:323
+#: source/release-notes/rl-2.34.md:334
 msgid "Kamil Monicz [**(@Zaczero)**](https://github.com/Zaczero)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:324
+#: source/release-notes/rl-2.34.md:335
 msgid "Cosima Neidahl [**(@OPNA2608)**](https://github.com/OPNA2608)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:325
+#: source/release-notes/rl-2.34.md:336
 msgid "Siddhant Kumar [**(@siddhantk232)**](https://github.com/siddhantk232)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:326
+#: source/release-notes/rl-2.34.md:337
 msgid "Jens Petersen [**(@juhp)**](https://github.com/juhp)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:327
+#: source/release-notes/rl-2.34.md:338
 msgid "Johannes Kirschbauer [**(@hsjobeki)**](https://github.com/hsjobeki)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:328
+#: source/release-notes/rl-2.34.md:339
 msgid "tomberek [**(@tomberek)**](https://github.com/tomberek)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:329
+#: source/release-notes/rl-2.34.md:340
 msgid "Eelco Dolstra [**(@edolstra)**](https://github.com/edolstra)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:330
+#: source/release-notes/rl-2.34.md:341
 msgid "Artemis Tosini [**(@artemist)**](https://github.com/artemist)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:331
+#: source/release-notes/rl-2.34.md:342
 msgid "David McFarland [**(@corngood)**](https://github.com/corngood)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:332
+#: source/release-notes/rl-2.34.md:343
 msgid ""
 "Tucker Shea [**(@NoRePercussions)**](https://github.com/NoRePercussions)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:333
+#: source/release-notes/rl-2.34.md:344
 msgid "Connor Baker [**(@ConnorBaker)**](https://github.com/ConnorBaker)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:334
+#: source/release-notes/rl-2.34.md:345
 msgid "Cole Helbling [**(@cole-h)**](https://github.com/cole-h)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:335
+#: source/release-notes/rl-2.34.md:346
 msgid "Eveeifyeve [**(@Eveeifyeve)**](https://github.com/Eveeifyeve)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:336
+#: source/release-notes/rl-2.34.md:347
 msgid "John Ericson [**(@Ericson2314)**](https://github.com/Ericson2314)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:337
+#: source/release-notes/rl-2.34.md:348
 msgid "Graham Christensen [**(@grahamc)**](https://github.com/grahamc)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:338
+#: source/release-notes/rl-2.34.md:349
 msgid "Ilja [**(@iljah)**](https://github.com/iljah)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:339
+#: source/release-notes/rl-2.34.md:350
 msgid "Pol Dellaiera [**(@drupol)**](https://github.com/drupol)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:340
+#: source/release-notes/rl-2.34.md:351
 msgid "steelman [**(@steelman)**](https://github.com/steelman)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:341
+#: source/release-notes/rl-2.34.md:352
 msgid "Brian McKenna [**(@puffnfresh)**](https://github.com/puffnfresh)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:342
+#: source/release-notes/rl-2.34.md:353
 msgid ""
 "JustAGuyTryingHisBest [**(@JustAGuyTryingHisBest)**](https://github.com/"
 "JustAGuyTryingHisBest)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:343
+#: source/release-notes/rl-2.34.md:354
 msgid "zowoq [**(@zowoq)**](https://github.com/zowoq)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:344
+#: source/release-notes/rl-2.34.md:355
 msgid "Agustín Covarrubias [**(@agucova)**](https://github.com/agucova)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:345
+#: source/release-notes/rl-2.34.md:356
 msgid "Sergei Trofimovich [**(@trofi)**](https://github.com/trofi)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:346
+#: source/release-notes/rl-2.34.md:357
 msgid "Bernardo Meurer [**(@lovesegfault)**](https://github.com/lovesegfault)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:347
+#: source/release-notes/rl-2.34.md:358
 msgid "Peter Bynum [**(@pkpbynum)**](https://github.com/pkpbynum)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:348
+#: source/release-notes/rl-2.34.md:359
 msgid "Amaan Qureshi [**(@amaanq)**](https://github.com/amaanq)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:349
+#: source/release-notes/rl-2.34.md:360
 msgid "Michael Hoang [**(@Enzime)**](https://github.com/Enzime)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:350
+#: source/release-notes/rl-2.34.md:361
 msgid "Michael Daniels [**(@mdaniels5757)**](https://github.com/mdaniels5757)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:351
+#: source/release-notes/rl-2.34.md:362
 msgid "Matthew Kenigsberg [**(@mkenigs)**](https://github.com/mkenigs)"
 msgstr ""
 
-#: source/release-notes/rl-2.34.md:352
+#: source/release-notes/rl-2.34.md:363
 msgid "Shea Levy [**(@shlevy)**](https://github.com/shlevy)"
 msgstr ""
