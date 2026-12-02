@@ -1,0 +1,323 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Nix 2.37.0 Reference Manual\n"
+"POT-Creation-Date: 2026-12-02T05:29:40Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: source/installation/shell-installer.md:1
+msgid "Installing with the Shell Installer"
+msgstr ""
+
+#: source/installation/shell-installer.md:3
+msgid ""
+"For the recommended Nix Installer on supported platforms, see [Installation]"
+"(index.md). This page documents the shell installer, including single-user "
+"installations and platforms not supported by the Nix Installer."
+msgstr ""
+
+#: source/installation/shell-installer.md:6
+msgid "**Updating to macOS 15 Sequoia**"
+msgstr ""
+
+#: source/installation/shell-installer.md:8
+msgid "If you recently updated to macOS 15 Sequoia and are getting"
+msgstr ""
+
+#: source/installation/shell-installer.md:12
+msgid ""
+"when running Nix commands, refer to GitHub issue [NixOS/nix#10892](https://"
+"github.com/NixOS/nix/issues/10892) for instructions to fix your installation "
+"without reinstalling."
+msgstr ""
+
+#: source/installation/shell-installer.md:14
+msgid "To install the latest version Nix, run the following command:"
+msgstr ""
+
+#: source/installation/shell-installer.md:16
+msgid ""
+"```console\n"
+"$ curl -L https://channels.nixos.org/nix-latest/install | sh\n"
+"```"
+msgstr ""
+
+#: source/installation/shell-installer.md:20
+msgid "This performs the default type of installation for your platform:"
+msgstr ""
+
+#: source/installation/shell-installer.md:22
+msgid "[Multi-user](#multi-user-installation):"
+msgstr ""
+
+#: source/installation/shell-installer.md:23
+msgid "Linux with systemd and without SELinux"
+msgstr ""
+
+#: source/installation/shell-installer.md:24
+#: source/installation/shell-installer.md:59
+msgid "macOS"
+msgstr ""
+
+#: source/installation/shell-installer.md:25
+msgid "[Single-user](#single-user-installation):"
+msgstr ""
+
+#: source/installation/shell-installer.md:26
+msgid "Linux without systemd"
+msgstr ""
+
+#: source/installation/shell-installer.md:27
+msgid "Linux with SELinux"
+msgstr ""
+
+#: source/installation/shell-installer.md:29
+msgid ""
+"We recommend the multi-user installation if it supports your platform and "
+"you can authenticate with `sudo`."
+msgstr ""
+
+#: source/installation/shell-installer.md:31
+msgid ""
+"The installer can be configured with various command line arguments and "
+"environment variables. To show available command line flags:"
+msgstr ""
+
+#: source/installation/shell-installer.md:34
+msgid ""
+"```console\n"
+"$ curl -L https://channels.nixos.org/nix-latest/install | sh -s -- --help\n"
+"```"
+msgstr ""
+
+#: source/installation/shell-installer.md:38
+msgid ""
+"To check what it does and how it can be customised further, [download and "
+"edit the second-stage installation script](#installing-from-a-binary-"
+"tarball)."
+msgstr ""
+
+#: source/installation/shell-installer.md:40
+msgid "Installing a pinned Nix version from a URL"
+msgstr ""
+
+#: source/installation/shell-installer.md:42
+msgid ""
+"Version-specific installation URLs for all Nix versions since 1.11.16 can be "
+"found at [releases.nixos.org](https://releases.nixos.org/?prefix=nix/). The "
+"directory for each version contains the corresponding SHA-256 hash."
+msgstr ""
+
+#: source/installation/shell-installer.md:45
+msgid "All installation scripts are invoked the same way:"
+msgstr ""
+
+#: source/installation/shell-installer.md:47
+msgid ""
+"```console\n"
+"$ export VERSION=2.19.2 \n"
+"$ curl -L https://releases.nixos.org/nix/nix-$VERSION/install | sh\n"
+"```"
+msgstr ""
+
+#: source/installation/shell-installer.md:52
+msgid "Multi User Installation"
+msgstr ""
+
+#: source/installation/shell-installer.md:54
+msgid ""
+"The multi-user Nix installation creates system users and a system service "
+"for the Nix daemon."
+msgstr ""
+
+#: source/installation/shell-installer.md:56
+msgid "Supported systems:"
+msgstr ""
+
+#: source/installation/shell-installer.md:58
+msgid "Linux running systemd, with SELinux disabled"
+msgstr ""
+
+#: source/installation/shell-installer.md:61
+msgid ""
+"To explicitly instruct the installer to perform a multi-user installation on "
+"your system:"
+msgstr ""
+
+#: source/installation/shell-installer.md:63
+msgid ""
+"```console\n"
+"$ bash <(curl -L https://channels.nixos.org/nix-latest/install) --daemon\n"
+"```"
+msgstr ""
+
+#: source/installation/shell-installer.md:67
+msgid ""
+"You can run this under your usual user account or `root`. The script will "
+"invoke `sudo` as needed."
+msgstr ""
+
+#: source/installation/shell-installer.md:70
+msgid "Single User Installation"
+msgstr ""
+
+#: source/installation/shell-installer.md:72
+msgid "To explicitly select a single-user installation on your system:"
+msgstr ""
+
+#: source/installation/shell-installer.md:74
+msgid ""
+"```console\n"
+"$ bash <(curl -L https://channels.nixos.org/nix-latest/install) --no-daemon\n"
+"```"
+msgstr ""
+
+#: source/installation/shell-installer.md:78
+msgid ""
+"In a single-user installation, `/nix` is owned by the invoking user. The "
+"script will invoke `sudo` to create `/nix` if it doesn’t already exist. If "
+"you don’t have `sudo`, manually create `/nix` as `root`:"
+msgstr ""
+
+#: source/installation/shell-installer.md:88
+msgid "Installing from a binary tarball"
+msgstr ""
+
+#: source/installation/shell-installer.md:90
+msgid ""
+"You can also download a binary tarball that contains Nix and all its "
+"dependencies:"
+msgstr ""
+
+#: source/installation/shell-installer.md:91
+msgid ""
+"Choose a [version](https://releases.nixos.org/?prefix=nix/) and [system type]"
+"(../development/building.md#platforms)"
+msgstr ""
+
+#: source/installation/shell-installer.md:92
+msgid "Download and unpack the tarball"
+msgstr ""
+
+#: source/installation/shell-installer.md:93
+msgid "Run the installer"
+msgstr ""
+
+#: source/installation/shell-installer.md:95
+msgid "**Example**"
+msgstr ""
+
+#: source/installation/shell-installer.md:97
+msgid ""
+"```console\n"
+"$ pushd $(mktemp -d)\n"
+"$ export VERSION=2.19.2\n"
+"$ export SYSTEM=x86_64-linux\n"
+"$ curl -LO https://releases.nixos.org/nix/nix-$VERSION/nix-$VERSION-"
+"$SYSTEM.tar.xz\n"
+"$ tar xfj nix-$VERSION-$SYSTEM.tar.xz\n"
+"$ cd nix-$VERSION-$SYSTEM\n"
+"$ ./install\n"
+"$ popd\n"
+"```"
+msgstr ""
+
+#: source/installation/shell-installer.md:108
+msgid ""
+"The installer can be customised with the environment variables declared in "
+"the file named `install-multi-user`."
+msgstr ""
+
+#: source/installation/shell-installer.md:110
+msgid "Native packages for Linux distributions"
+msgstr ""
+
+#: source/installation/shell-installer.md:112
+msgid ""
+"The Nix community maintains installers for some Linux distributions in their "
+"native packaging format(https://nix-community.github.io/nix-installers/)."
+msgstr ""
+
+#: source/installation/shell-installer.md:114
+msgid "macOS Installation"
+msgstr ""
+
+#: source/installation/shell-installer.md:117
+msgid ""
+"\\[\\]{#sect-macos-installation-change-store-prefix}\\[\\]{#sect-macos-"
+"installation-encrypted-volume}\\[\\]{#sect-macos-installation-symlink}\\[\\]"
+"{#sect-macos-installation-recommended-notes}"
+msgstr ""
+
+#: source/installation/shell-installer.md:119
+msgid ""
+"We believe we have ironed out how to cleanly support the read-only root file "
+"system on modern macOS. New installs will do this automatically."
+msgstr ""
+
+#: source/installation/shell-installer.md:122
+msgid ""
+"This section previously detailed the situation, options, and trade-offs, but "
+"it now only outlines what the installer does. You don't need to know this to "
+"run the installer, but it may help if you run into trouble:"
+msgstr ""
+
+#: source/installation/shell-installer.md:126
+msgid "create a new APFS volume for your Nix store"
+msgstr ""
+
+#: source/installation/shell-installer.md:127
+msgid ""
+"update `/etc/synthetic.conf` to direct macOS to create a \"synthetic\" empty "
+"root directory to mount your volume"
+msgstr ""
+
+#: source/installation/shell-installer.md:129
+msgid "specify mount options for the volume in `/etc/fstab`"
+msgstr ""
+
+#: source/installation/shell-installer.md:130
+msgid "`rw`: read-write"
+msgstr ""
+
+#: source/installation/shell-installer.md:131
+msgid ""
+"`noauto`: prevent the system from auto-mounting the volume (so the "
+"LaunchDaemon mentioned below can control mounting it, and to avoid masking "
+"problems with that mounting service)."
+msgstr ""
+
+#: source/installation/shell-installer.md:134
+msgid ""
+"`nobrowse`: prevent the Nix Store volume from showing up on your desktop; "
+"also keeps Spotlight from spending resources to index this volume"
+msgstr ""
+
+#: source/installation/shell-installer.md:154
+msgid "if you have FileVault enabled"
+msgstr ""
+
+#: source/installation/shell-installer.md:155
+msgid "generate an encryption password"
+msgstr ""
+
+#: source/installation/shell-installer.md:156
+msgid "put it in your system Keychain"
+msgstr ""
+
+#: source/installation/shell-installer.md:157
+msgid "use it to encrypt the volume"
+msgstr ""
+
+#: source/installation/shell-installer.md:158
+msgid ""
+"create a system LaunchDaemon to mount this volume early enough in the boot "
+"process to avoid problems loading or restoring any programs that need access "
+"to your Nix store"
+msgstr ""
