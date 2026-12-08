@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Nix 2.36.0 Reference Manual\n"
-"POT-Creation-Date: 2026-10-20T13:33:21Z\n"
+"Project-Id-Version: Nix 2.37.0 Reference Manual\n"
+"POT-Creation-Date: 2026-12-08T20:10:46Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -37,77 +37,106 @@ msgid ""
 msgstr ""
 
 #: source/installation/index.md:12
-msgid "This option requires either:"
+msgid ""
+"Use the official [Nix Installer](https://github.com/NixOS/nix-installer) on:"
 msgstr ""
 
 #: source/installation/index.md:14
-msgid "Linux running systemd, with SELinux disabled"
+msgid "Linux running systemd (`x86_64` or `aarch64`)"
 msgstr ""
 
 #: source/installation/index.md:15
-msgid "MacOS"
+msgid "macOS on Apple Silicon (`aarch64`)"
 msgstr ""
 
-#: source/installation/index.md:17
+#: source/installation/index.md:16
+msgid "WSL2 with systemd enabled (`x86_64` or `aarch64`)"
+msgstr ""
+
+#: source/installation/index.md:18
 msgid "**Updating to macOS 15 Sequoia**"
 msgstr ""
 
-#: source/installation/index.md:19
+#: source/installation/index.md:20
 msgid "If you recently updated to macOS 15 Sequoia and are getting"
 msgstr ""
 
-#: source/installation/index.md:23
+#: source/installation/index.md:24
 msgid ""
 "when running Nix commands, refer to GitHub issue [NixOS/nix#10892](https://"
 "github.com/NixOS/nix/issues/10892) for instructions to fix your installation "
 "without reinstalling."
 msgstr ""
 
-#: source/installation/index.md:25
+#: source/installation/index.md:26
 msgid ""
 "```console\n"
-"$ curl -L https://nixos.org/nix/install | sh -s -- --daemon\n"
+"$ curl -sSfL https://channels.nixos.org/nix-latest/nix-installer | sh -s -- "
+"install\n"
 "```"
 msgstr ""
 
-#: source/installation/index.md:29
-msgid "Single-user"
-msgstr ""
-
-#: source/installation/index.md:31
-msgid "Single-user is not supported on Mac."
+#: source/installation/index.md:30
+msgid ""
+"The installer enables the experimental `nix-command` interface and asks "
+"whether to enable `flakes`, unless you select it with `--enable-flakes`. To "
+"add a system-wide `nixpkgs` channel, pass `--add-channel`."
 msgstr ""
 
 #: source/installation/index.md:33
+msgid ""
+"The installer writes its settings to `/etc/nix/nix.conf`, which includes `/"
+"etc/nix/nix.custom.conf` for local settings. For other supported Linux "
+"architectures, see the [shell installer instructions](shell-installer.md)."
+msgstr ""
+
+#: source/installation/index.md:36
+msgid ""
+"See [Uninstalling Nix](uninstall.md#nix-installer) to remove this "
+"installation."
+msgstr ""
+
+#: source/installation/index.md:38
+msgid "Single-user"
+msgstr ""
+
+#: source/installation/index.md:40
+msgid "Single-user is not supported on Mac."
+msgstr ""
+
+#: source/installation/index.md:42
 msgid "`warning: installing Nix as root is not supported by this script!`"
 msgstr ""
 
-#: source/installation/index.md:35
+#: source/installation/index.md:44
 msgid ""
 "This installation has less requirements than the multi-user install, however "
 "it cannot offer equivalent sharing, isolation, or security."
 msgstr ""
 
-#: source/installation/index.md:38
-msgid "This option is suitable for systems without systemd."
+#: source/installation/index.md:47
+msgid ""
+"This option uses the shell installer and is suitable for systems without "
+"systemd."
 msgstr ""
 
-#: source/installation/index.md:40
+#: source/installation/index.md:49
 msgid ""
 "```console\n"
-"$ curl -L https://nixos.org/nix/install | sh -s -- --no-daemon\n"
+"$ curl -L https://channels.nixos.org/nix-latest/install | sh -s -- --no-"
+"daemon\n"
 "```"
 msgstr ""
 
-#: source/installation/index.md:44
+#: source/installation/index.md:53
 msgid "Distributions"
 msgstr ""
 
-#: source/installation/index.md:46
+#: source/installation/index.md:55
 msgid "The Nix community maintains installers for several distributions."
 msgstr ""
 
-#: source/installation/index.md:48
+#: source/installation/index.md:57
 msgid ""
 "They can be found in the [`nix-community/nix-installers`](https://github.com/"
 "nix-community/nix-installers) repository."

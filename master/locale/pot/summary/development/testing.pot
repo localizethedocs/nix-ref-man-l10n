@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Nix 2.36.0 Reference Manual\n"
-"POT-Creation-Date: 2026-10-20T13:33:21Z\n"
+"Project-Id-Version: Nix 2.37.0 Reference Manual\n"
+"POT-Creation-Date: 2026-12-08T20:10:46Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -68,8 +68,8 @@ msgstr ""
 msgid ""
 "Data for unit tests is stored in a `data` subdir of the directory for each "
 "unit test executable. For example, `libnixstore` code is in `src/libstore`, "
-"and its test data is in `src/libstore-tests/data`. The path to the `src/"
-"${library_name_without-nix}-test/data` directory is passed to the unit test "
+"and its test data is in `src/libstore-tests/data`. The path to the `src/$"
+"{library_name_without-nix}-test/data` directory is passed to the unit test "
 "executable with the environment variable `_NIX_TEST_UNIT_DATA`. Note that "
 "each executable only gets the data for its tests."
 msgstr ""
@@ -111,8 +111,8 @@ msgstr ""
 
 #: source/development/testing.md:87
 msgid ""
-"[`GTEST_BRIEF`](https://google.github.io/googletest/advanced."
-"html#suppressing-test-passes)"
+"[`GTEST_BRIEF`](https://google.github.io/googletest/"
+"advanced.html#suppressing-test-passes)"
 msgstr ""
 
 #: source/development/testing.md:89
@@ -121,8 +121,8 @@ msgstr ""
 
 #: source/development/testing.md:91
 msgid ""
-"[`GTEST_BREAK_ON_FAILURE`](https://google.github.io/googletest/advanced."
-"html#turning-assertion-failures-into-break-points)"
+"[`GTEST_BREAK_ON_FAILURE`](https://google.github.io/googletest/"
+"advanced.html#turning-assertion-failures-into-break-points)"
 msgstr ""
 
 #: source/development/testing.md:93
@@ -444,12 +444,12 @@ msgstr ""
 
 #: source/development/testing.md:310
 msgid ""
-"The integration tests are defined in the Nix flake under the `hydraJobs."
-"tests` attribute. These tests include everything that needs to interact with "
-"external services or run Nix in a non-trivial distributed setup. Because "
-"these tests are expensive and require more than what the standard github-"
-"actions setup provides, most of them only run on the master branch (on "
-"<https://hydra.nixos.org/jobset/nix/master>)."
+"The integration tests are defined in the Nix flake under the "
+"`hydraJobs.tests` attribute. These tests include everything that needs to "
+"interact with external services or run Nix in a non-trivial distributed "
+"setup. Because these tests are expensive and require more than what the "
+"standard github-actions setup provides, most of them only run on the master "
+"branch (on <https://hydra.nixos.org/jobset/nix/master>)."
 msgstr ""
 
 #: source/development/testing.md:314
@@ -499,28 +499,26 @@ msgstr ""
 #: source/development/testing.md:339
 msgid ""
 "```shell\n"
-"mesonFlagsArray+=(\n"
-"  \"-Dunit-tests=false\"\n"
-"  \"-Dfuzzers=true\"\n"
-"  \"-Dfuzzing-engine=$LIB_FUZZING_ENGINE\"\n"
-")\n"
+"appendToVar mesonFlags \"-Dunit-tests=false\"\n"
+"appendToVar mesonFlags \"-Dfuzzers=true\"\n"
+"appendToVar mesonFlags \"-Dfuzzing-engine=$LIB_FUZZING_ENGINE\"\n"
 "```"
 msgstr ""
 
-#: source/development/testing.md:347
+#: source/development/testing.md:345
 msgid ""
 "Nix passes this value as one compiler-driver argument. The caller must also "
 "choose a compatible compiler and C++ runtime and provide any required "
 "instrumentation and sanitizer flags."
 msgstr ""
 
-#: source/development/testing.md:350
+#: source/development/testing.md:348
 msgid ""
 "If you want to collect coverage metrics you also need to specify the "
 "following compiler flags before running the `configurePhase`:"
 msgstr ""
 
-#: source/development/testing.md:352
+#: source/development/testing.md:350
 msgid ""
 "```shell\n"
 "export CXXFLAGS=\"-fprofile-instr-generate -fcoverage-mapping\"\n"
@@ -528,31 +526,31 @@ msgid ""
 "```"
 msgstr ""
 
-#: source/development/testing.md:357
+#: source/development/testing.md:355
 msgid ""
 "For now, the testbenches are mostly rudimentary and are supposed to catch "
 "memory safety bugs, but fuzzing is also crucial for validating invariants. "
 "Contributions improving harnesses and corpus/dictionaries are welcome."
 msgstr ""
 
-#: source/development/testing.md:360
+#: source/development/testing.md:358
 msgid ""
 "To run the harness (e.g. for NAR deserialisation) you can execute the "
 "following:"
 msgstr ""
 
-#: source/development/testing.md:362
+#: source/development/testing.md:360
 msgid ""
 "```shell\n"
 "export LLVM_PROFILE_FILE=\"default.%p.profraw\"\n"
 "mkdir /tmp/parse-dump\n"
-"build/src/libutil-tests/fuzz/harnesses/fuzz-parse-dump -runs=1000000 -"
-"max_len=65536 -dict=./src/libutil-tests/fuzz/data/nars.dict /tmp/parse-"
+"build/src/libutil-tests/fuzz/harnesses/fuzz-parse-dump -runs=1000000 "
+"-max_len=65536 -dict=./src/libutil-tests/fuzz/data/nars.dict /tmp/parse-"
 "dump ./src/libutil-tests/fuzz/data/nars\n"
 "```"
 msgstr ""
 
-#: source/development/testing.md:368
+#: source/development/testing.md:366
 msgid ""
 "Note that to achieve better results, tuning `libFuzzer` parameters or "
 "improvements to the initial corpus and dictionaries is likely required. For "
@@ -560,25 +558,25 @@ msgid ""
 "LibFuzzer.html)."
 msgstr ""
 
-#: source/development/testing.md:370
+#: source/development/testing.md:368
 msgid ""
 "If you want to inspect the coverage, wait for the harness to run to "
 "completion (interrupting it won't produce a non-empty `.profraw` file) and "
 "assemble the final coverage report:"
 msgstr ""
 
-#: source/development/testing.md:378
+#: source/development/testing.md:376
 msgid ""
 "If you have found a memory safety issue using fuzzing, consider reporting it "
 "[privately](https://github.com/NixOS/nix/security/) if you deem the issue to "
 "be security relevant."
 msgstr ""
 
-#: source/development/testing.md:380
+#: source/development/testing.md:378
 msgid "Checks that defeat fuzzing"
 msgstr ""
 
-#: source/development/testing.md:382
+#: source/development/testing.md:380
 msgid ""
 "Fuzzing is crucial for validating invariants, but a few invariants are ones "
 "a fuzzer can never satisfy. A check that a field equals a cryptographic hash "
@@ -590,13 +588,13 @@ msgid ""
 "should be gated."
 msgstr ""
 
-#: source/development/testing.md:387
+#: source/development/testing.md:385
 msgid ""
 "Such checks are compiled out under "
 "`FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION`, e.g.:"
 msgstr ""
 
-#: source/development/testing.md:396
+#: source/development/testing.md:394
 msgid ""
 "The macro name is a convention from [OSS-Fuzz](https://google.github.io/oss-"
 "fuzz/) and libFuzzer. `nix-meson-build-support/common/meson.build` defines "
@@ -606,97 +604,97 @@ msgid ""
 "does."
 msgstr ""
 
-#: source/development/testing.md:400
+#: source/development/testing.md:398
 msgid ""
 "Anything gated this way is no longer exercised by the fuzzer, so it must be "
 "covered by a unit test instead. For an example of both halves, see the fixed-"
-"output derivation path check in `parseOutput` (`src/libstore/derivation/"
-"aterm.cc`) and its test `CAFixedPathMismatch`."
+"output derivation path check in `ATermSerializer<Output::CAFixed>::parse` "
+"(`src/libstore/derivation/aterm.cc`) and its test `CAFixedPathMismatch`."
 msgstr ""
 
-#: source/development/testing.md:403
+#: source/development/testing.md:401
 msgid "Installer tests"
 msgstr ""
 
-#: source/development/testing.md:405
+#: source/development/testing.md:403
 msgid ""
 "GitHub Actions CI in the Nix repository also tests the installer on PRs. It "
-"does not require additional setup and utilises [GHA Artifacts](https://docs."
-"github.com/en/actions/tutorials/store-and-share-data) and can be run in any "
-"Nix repository fork."
+"does not require additional setup and utilises [GHA Artifacts](https://"
+"docs.github.com/en/actions/tutorials/store-and-share-data) and can be run in "
+"any Nix repository fork."
 msgstr ""
 
-#: source/development/testing.md:407
+#: source/development/testing.md:405
 msgid ""
 "The `tests` job generates installers for the platforms below and uploads "
 "them as an artifact:"
 msgstr ""
 
-#: source/development/testing.md:408
+#: source/development/testing.md:406
 msgid "`x86_64-linux`"
 msgstr ""
 
-#: source/development/testing.md:409
+#: source/development/testing.md:407
 msgid "`aarch64-darwin`"
 msgstr ""
 
-#: source/development/testing.md:411
+#: source/development/testing.md:409
 msgid ""
 "The `installer_test` job (which runs on Linux and macOS) will try to install "
 "Nix with the cached installer and run a trivial Nix command."
 msgstr ""
 
-#: source/development/testing.md:412
+#: source/development/testing.md:410
 msgid ""
 "Both the scripted installer and the [standalone Rust-based installer]"
 "(https://github.com/NixOS/nix-installer) are tested."
 msgstr ""
 
-#: source/development/testing.md:414
+#: source/development/testing.md:412
 msgid ""
 "You can generate the installer tarball and script manually by running `nix "
 "build .#hydraJobs.installerScriptForGHA.<system-double>`."
 msgstr ""
 
-#: source/development/testing.md:416
+#: source/development/testing.md:414
 msgid "Working on documentation"
 msgstr ""
 
-#: source/development/testing.md:418
+#: source/development/testing.md:416
 msgid "Using the CI-generated installer for manual testing"
 msgstr ""
 
-#: source/development/testing.md:420
+#: source/development/testing.md:418
 msgid ""
 "After the CI run completes, you can check the output to extract the "
 "installer artifact:"
 msgstr ""
 
-#: source/development/testing.md:421
+#: source/development/testing.md:419
 msgid "Click into the detailed view of the CI run."
 msgstr ""
 
-#: source/development/testing.md:422
+#: source/development/testing.md:420
 msgid "Scroll down to `Artifacts` section."
 msgstr ""
 
-#: source/development/testing.md:423
+#: source/development/testing.md:421
 msgid ""
 "Download the corresponding installer artifact (`installer-darwin` for "
 "`aarch64-darwin` and `installer-linux` for `x86_64-linux`)."
 msgstr ""
 
-#: source/development/testing.md:424
+#: source/development/testing.md:422
 msgid "Unpack the downloaded `.zip` artifact."
 msgstr ""
 
-#: source/development/testing.md:425
+#: source/development/testing.md:423
 msgid ""
 "To generate an install command, plug the path to the unpacked artifact into "
 "this template:"
 msgstr ""
 
-#: source/development/testing.md:427
+#: source/development/testing.md:425
 msgid ""
 "```console\n"
 "sh <path/to/artifact>/install --tarball-url-prefix file://<path/to/"

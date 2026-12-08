@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Nix 2.36.0 Reference Manual\n"
-"POT-Creation-Date: 2026-10-20T13:33:21Z\n"
+"Project-Id-Version: Nix 2.37.0 Reference Manual\n"
+"POT-Creation-Date: 2026-12-08T20:10:46Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,6 +17,12 @@ msgstr ""
 
 #: source/installation/multi-user.md:3
 msgid ""
+"The Nix Installer performs the following steps automatically, but they are "
+"documented here to show how to set up multi-user mode manually."
+msgstr ""
+
+#: source/installation/multi-user.md:5
+msgid ""
 "To allow a Nix store to be shared safely among multiple users, it is "
 "important that users are not able to run builders that modify the Nix store "
 "or database in arbitrary ways, or that interfere with builds started by "
@@ -24,7 +30,7 @@ msgid ""
 "package and compromise the accounts of other users."
 msgstr ""
 
-#: source/installation/multi-user.md:9
+#: source/installation/multi-user.md:11
 msgid ""
 "To prevent this, the Nix store and database are owned by some privileged "
 "user (usually `root`) and builders are executed under special user accounts "
@@ -34,11 +40,11 @@ msgid ""
 "database that performs the operation."
 msgstr ""
 
-#: source/installation/multi-user.md:16
+#: source/installation/multi-user.md:18
 msgid "**Note**"
 msgstr ""
 
-#: source/installation/multi-user.md:18
+#: source/installation/multi-user.md:20
 msgid ""
 "Multi-user mode has one important limitation: only root and a set of trusted "
 "users specified in `nix.conf` can specify arbitrary binary caches. So while "
@@ -46,11 +52,11 @@ msgid ""
 "may not get pre-built binaries."
 msgstr ""
 
-#: source/installation/multi-user.md:23
+#: source/installation/multi-user.md:25
 msgid "Setting up the build users"
 msgstr ""
 
-#: source/installation/multi-user.md:25
+#: source/installation/multi-user.md:27
 msgid ""
 "The _build users_ are the special UIDs under which builds are performed. "
 "They should all be members of the _build users group_ `nixbld`. This group "
@@ -58,7 +64,7 @@ msgid ""
 "other group. On Linux, you can create the group and users as follows:"
 msgstr ""
 
-#: source/installation/multi-user.md:31
+#: source/installation/multi-user.md:33
 msgid ""
 "```console\n"
 "$ groupadd -r nixbld\n"
@@ -68,50 +74,51 @@ msgid ""
 "```"
 msgstr ""
 
-#: source/installation/multi-user.md:38
+#: source/installation/multi-user.md:40
 msgid ""
 "This creates 10 build users. There can never be more concurrent builds than "
 "the number of build users, so you may want to increase this if you expect to "
 "do many builds at the same time."
 msgstr ""
 
-#: source/installation/multi-user.md:42
+#: source/installation/multi-user.md:44
 msgid "Running the daemon"
 msgstr ""
 
-#: source/installation/multi-user.md:44
+#: source/installation/multi-user.md:46
 msgid ""
 "The [Nix daemon](../command-ref/nix-daemon.md) should be started as follows "
 "(as `root`):"
 msgstr ""
 
-#: source/installation/multi-user.md:51
+#: source/installation/multi-user.md:53
 msgid "You’ll want to put that line somewhere in your system’s boot scripts."
 msgstr ""
 
-#: source/installation/multi-user.md:53
+#: source/installation/multi-user.md:55
 msgid ""
 "To let unprivileged users use the daemon, they should set the [`NIX_REMOTE` "
 "environment variable](../command-ref/env-common.md) to `daemon`. So you "
 "should put a line like"
 msgstr ""
 
-#: source/installation/multi-user.md:61
+#: source/installation/multi-user.md:63
 msgid "into the users’ login scripts."
 msgstr ""
 
-#: source/installation/multi-user.md:63
+#: source/installation/multi-user.md:65
 msgid "Restricting access"
 msgstr ""
 
-#: source/installation/multi-user.md:65
+#: source/installation/multi-user.md:67
 msgid ""
-"To limit which users can perform Nix operations, you can use the permissions "
-"on the directory `/nix/var/nix/daemon-socket`. For instance, if you want to "
-"restrict the use of Nix to the members of a group called `nix-users`, do"
+"Optionally, to limit which users can perform Nix operations, you can use the "
+"permissions on the directory `/nix/var/nix/daemon-socket`. For instance, if "
+"you want to restrict the use of Nix to the members of a group called `nix-"
+"users`, do"
 msgstr ""
 
-#: source/installation/multi-user.md:75
+#: source/installation/multi-user.md:77
 msgid ""
 "This way, users who are not in the `nix-users` group cannot connect to the "
 "Unix domain socket `/nix/var/nix/daemon-socket/socket`, so they cannot "

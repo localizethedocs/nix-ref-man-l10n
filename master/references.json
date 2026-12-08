@@ -37,9 +37,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-11-16 22:41:20 +0000",
-      "hash" : "29c21a7744ff92879907bcba9c4692fe69259f18",
-      "title" : "release notes: 2.36.0 (#16839)"
+      "date" : "2026-12-08 19:01:17 +0000",
+      "hash" : "31818426a73adca634ac6cff30c83842cddd830f",
+      "title" : "Rewrite `Worker`/`Goal` on top of Boost.Asio coroutines (#16902)"
     }
   },
   "type" : "branch",
