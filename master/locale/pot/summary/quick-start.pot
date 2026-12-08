@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Nix 2.36.0 Reference Manual\n"
-"POT-Creation-Date: 2026-10-20T13:33:21Z\n"
+"Project-Id-Version: Nix 2.37.0 Reference Manual\n"
+"POT-Creation-Date: 2026-12-08T20:10:46Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -28,13 +28,13 @@ msgstr ""
 #: source/quick-start.md:8
 msgid ""
 "```console\n"
-"$ curl -L https://nixos.org/nix/install | sh\n"
+"$ curl -sSfL https://channels.nixos.org/nix-latest/nix-installer | sh -s -- "
+"install\n"
 "```"
 msgstr ""
 
 #: source/quick-start.md:12
-msgid ""
-"The install script will use `sudo`, so make sure you have sufficient rights."
+msgid "The installer will use `sudo`, so make sure you have sufficient rights."
 msgstr ""
 
 #: source/quick-start.md:14
