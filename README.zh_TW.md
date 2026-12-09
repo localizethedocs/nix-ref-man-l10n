@@ -478,7 +478,7 @@ This project is currently maintained by:
 
 <h2 id="licenses"><a href="#table-of-contents">授權條款</a></h2>
 
-All original and translated text in the <code>.pot</code> and<code>.po</code> files stored in the <code>l10n</code> branch is made available under the same license as <a href="https://github.com/nat-n/poethepoet">the upstream project</a>.
+All original and translated text in the <code>.pot</code> and<code>.po</code> files stored in the <code>l10n</code> branch is made available under the same license as <a href="https://github.com/nixos/nix">the upstream project</a>.
 
 本專案中所有的 CMake 腳本檔案（例如：<code>CMakeLists.txt</code>、<code>CMakePresets.json</code> 和 <code>cmake/\*\*/\*</code> 檔案）、工作流檔案（例如：<code>.github/workflows/\*.yml</code> 檔案）以及組態檔（<code>versions.json</code>、<code>languages.json</code>、<code>crowdin.yml</code> 等等）皆採用 <a href="https://opensource.org/license/bsd-3-clause/">3-Clause BSD</a> 授權。詳情請參見 <a href="./LICENSE-BSD">LICENSE-BSD</a>。
 
