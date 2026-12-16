@@ -37,9 +37,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-11-16 22:41:20 +0000",
-      "hash" : "29c21a7744ff92879907bcba9c4692fe69259f18",
-      "title" : "release notes: 2.36.0 (#16839)"
+      "date" : "2026-12-15 22:41:56 +0000",
+      "hash" : "88964958a89a837092e44579af167facdd724064",
+      "title" : "libstore: Name the substitution goals after what they substitute (#17036)"
     }
   },
   "type" : "branch",
