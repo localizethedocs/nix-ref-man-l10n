@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Nix 2.36.0 Reference Manual\n"
-"POT-Creation-Date: 2026-10-20T13:33:21Z\n"
+"Project-Id-Version: Nix 2.37.0 Reference Manual\n"
+"POT-Creation-Date: 2026-12-22T15:44:08Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -234,7 +234,7 @@ msgstr ""
 #: source/release-notes/rl-2.32.md:75
 msgid ""
 "See [eval-attrset-update-layer-rhs-threshold](../command-ref/conf-"
-"file.md#conf-eval-attrset-update-layer-rhs-threshold)"
+"file.md#conf-eval-attrset-update-layer-size-threshold)"
 msgstr ""
 
 #: source/release-notes/rl-2.32.md:77

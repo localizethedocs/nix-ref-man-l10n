@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Nix 2.36.0 Reference Manual\n"
-"POT-Creation-Date: 2026-10-20T13:33:21Z\n"
+"Project-Id-Version: Nix 2.37.0 Reference Manual\n"
+"POT-Creation-Date: 2026-12-22T15:44:08Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -658,7 +658,7 @@ msgid ""
 msgstr ""
 
 #: source/command-ref/nix-shell.md:343 source/command-ref/nix-shell.md:355
-#: source/command-ref/nix-shell.md:707
+#: source/command-ref/nix-shell.md:707 source/command-ref/nix-shell.md:758
 msgid "**Note**"
 msgstr ""
 
@@ -1345,19 +1345,19 @@ msgid ""
 "Python example could have been written as:"
 msgstr ""
 
-#: source/command-ref/nix-shell.md:744
+#: source/command-ref/nix-shell.md:745
 msgid ""
 "#! /usr/bin/env nix-shell\n"
 "#! nix-shell deps.nix -i python\n"
 msgstr ""
 
-#: source/command-ref/nix-shell.md:748
+#: source/command-ref/nix-shell.md:749
 msgid ""
 "where the file `deps.nix` in the same directory as the `#!`\\-script "
 "contains:"
 msgstr ""
 
-#: source/command-ref/nix-shell.md:751
+#: source/command-ref/nix-shell.md:752
 msgid ""
 "```nix\n"
 "with import <nixpkgs> {};\n"
@@ -1367,13 +1367,19 @@ msgid ""
 "```"
 msgstr ""
 
-#: source/command-ref/nix-shell.md:757
+#: source/command-ref/nix-shell.md:760
+msgid ""
+"Filenames in `nix-shell` shebangs are interpreted relative to the location "
+"of the script."
+msgstr ""
+
+#: source/command-ref/nix-shell.md:762
 msgid ""
 "The script's file name is passed as the first argument to the interpreter "
 "specified by the `-i` flag."
 msgstr ""
 
-#: source/command-ref/nix-shell.md:759
+#: source/command-ref/nix-shell.md:764
 msgid ""
 "Aside from the very first line, which is a directive to the operating "
 "system, the additional `#! nix-shell` lines do not need to be at the "

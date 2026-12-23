@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Nix 2.36.0 Reference Manual\n"
-"POT-Creation-Date: 2026-10-20T13:33:21Z\n"
+"Project-Id-Version: Nix 2.37.0 Reference Manual\n"
+"POT-Creation-Date: 2026-12-22T15:44:07Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -90,18 +90,11 @@ msgstr ""
 
 #: source/installation/prerequisites-source.md:35
 msgid ""
-"The `libsodium` library for verifying cryptographic signatures of contents "
-"fetched from binary caches. It can be obtained from the official web site "
-"<https://libsodium.org>."
-msgstr ""
-
-#: source/installation/prerequisites-source.md:38
-msgid ""
 "Recent versions of Bison and Flex to build the parser. (This is because Nix "
 "needs C++ template support in Bison and reentrancy support in Flex.)"
 msgstr ""
 
-#: source/installation/prerequisites-source.md:41
+#: source/installation/prerequisites-source.md:38
 msgid ""
 "The `libseccomp` is used to provide syscall filtering on Linux. This is an "
 "optional dependency and can be disabled passing a `-Dlibstore:seccomp-"
@@ -110,7 +103,7 @@ msgid ""
 "<https://github.com/seccomp/libseccomp>."
 msgstr ""
 
-#: source/installation/prerequisites-source.md:46
+#: source/installation/prerequisites-source.md:43
 msgid ""
 "On 64-bit x86 machines only, `libcpuid` library is used to determine which "
 "microarchitecture levels are supported (e.g., as whether to have `x86_64-v2-"
@@ -120,7 +113,7 @@ msgid ""
 "`meson setup` script."
 msgstr ""
 
-#: source/installation/prerequisites-source.md:51
+#: source/installation/prerequisites-source.md:48
 msgid ""
 "Unless `meson setup build -Dunit-tests=false` is specified, GoogleTest "
 "(GTest) and RapidCheck are required, which are available at <https://"
