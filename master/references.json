@@ -37,9 +37,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-11-16 22:41:20 +0000",
-      "hash" : "29c21a7744ff92879907bcba9c4692fe69259f18",
-      "title" : "release notes: 2.36.0 (#16839)"
+      "date" : "2026-12-21 22:58:38 +0000",
+      "hash" : "27b1d1aabc0d981b1e8c38bb3c15bca0176d511f",
+      "title" : "Don't use `fork()` for `killUser` (#17045)"
     }
   },
   "type" : "branch",

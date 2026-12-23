@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Nix 2.36.0 Reference Manual\n"
-"POT-Creation-Date: 2026-10-20T13:33:21Z\n"
+"Project-Id-Version: Nix 2.37.0 Reference Manual\n"
+"POT-Creation-Date: 2026-12-22T15:44:07Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -125,10 +125,10 @@ msgstr ""
 
 #: source/store/derivation/outputs/input-address.md:64
 msgid ""
-"In the [currently-experimental](../../../development/experimental-features."
-"md#xp-feature-dynamic-derivations) higher-order case where outputs of "
-"outputs are allowed as [deriving paths](../../../store/derivation/index."
-"md#deriving-path) and thus derivation inputs, derivations using that "
+"In the [currently-experimental](../../../development/experimental-"
+"features.md#xp-feature-dynamic-derivations) higher-order case where outputs "
+"of outputs are allowed as [deriving paths](../../../store/derivation/"
+"index.md#deriving-path) and thus derivation inputs, derivations using that "
 "generalization are not valid arguments to this function. Those derivations "
 "must be (partially) [resolved](../../../store/resolution.md) enough first, "
 "to the point where no such higher-order inputs remain. Then, and only then, "
@@ -225,8 +225,8 @@ msgstr ""
 #: source/store/derivation/outputs/input-address.md:115
 #: source/store/derivation/outputs/input-address.md:130
 #: source/store/derivation/outputs/input-address.md:139
-#: source/store/derivation/outputs/input-address.md:169
-#: source/store/derivation/outputs/input-address.md:257
+#: source/store/derivation/outputs/input-address.md:170
+#: source/store/derivation/outputs/input-address.md:258
 msgid "**Note**"
 msgstr ""
 
@@ -236,9 +236,9 @@ msgid ""
 "implemented in the `(outputHashes[output].toBase16(), \"out\")` case. This "
 "is not fatal because the deviation would only apply for content-addressing "
 "derivations with more than one output, and that only occurs in the floating "
-"case, which is [experimental](../../../development/experimental-features."
-"md#xp-feature-ca-derivations). Once this bug is fixed, this note will be "
-"removed."
+"case, which is [experimental](../../../development/experimental-"
+"features.md#xp-feature-ca-derivations). Once this bug is fixed, this note "
+"will be removed."
 msgstr ""
 
 #: source/store/derivation/outputs/input-address.md:121
@@ -314,10 +314,13 @@ msgid ""
 "As the previous note says, the algorithm is _stuck_ when an input is a "
 "[floating content-addressed](./content-address.md#floating) output that has "
 "not been built yet: there is no content address to substitute for it, so the "
-"input masking cannot be completed and no input address can be computed."
+"input masking cannot be completed and no input address can be computed. The "
+"same goes for an output of an [impure derivation](../../../glossary.md#gloss-"
+"impure-derivation), which is content-addressing: it is built anew each time, "
+"so its content address is only known once it has been built, for that build."
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:154
+#: source/store/derivation/outputs/input-address.md:155
 msgid ""
 "The derivation is still written to the store, with its outputs _deferred_: "
 "an output in this state has no store path at all, and the environment "
@@ -327,14 +330,14 @@ msgid ""
 "depend on its output paths being known."
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:157
+#: source/store/derivation/outputs/input-address.md:158
 msgid ""
 "A deferred output does not use a third kind of addressing alongside input- "
 "and content-addressing. It is input-addressed; it just does not know its "
 "path yet."
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:160
+#: source/store/derivation/outputs/input-address.md:161
 msgid ""
 "Being stuck is contagious. A derivation with deferred outputs has, for this "
 "purpose, unknown outputs of its own, so `hashOutputsOrInputMaskedDerivation` "
@@ -343,7 +346,7 @@ msgid ""
 "caused it."
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:164
+#: source/store/derivation/outputs/input-address.md:165
 msgid ""
 "Deferral is resolved by building, not by revisiting the same derivation. "
 "Once the offending inputs are built, their content addresses are known, and "
@@ -355,17 +358,18 @@ msgid ""
 "actually gets built."
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:171
+#: source/store/derivation/outputs/input-address.md:172
 msgid ""
 "Nothing gates deferred outputs themselves. They only _arise_ downstream of "
-"[floating content-addressed](./content-address.md#floating) outputs."
+"[floating content-addressed](./content-address.md#floating) outputs, "
+"including impure derivations' outputs."
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:174
+#: source/store/derivation/outputs/input-address.md:175
 msgid "Performance"
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:176
+#: source/store/derivation/outputs/input-address.md:177
 msgid ""
 "The recursion in the algorithm is potentially inefficient: it could call "
 "itself once for each path by which a subderivation can be reached, i.e., "
@@ -375,17 +379,17 @@ msgid ""
 "proportional to the total number of `inputDrvOutputs` encountered."
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:180
+#: source/store/derivation/outputs/input-address.md:181
 msgid "Semantic properties"
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:182
+#: source/store/derivation/outputs/input-address.md:183
 msgid ""
 "_See [this chapter's appendix](../../../store/math-notation.md) on grammar "
 "and metavariable conventions._"
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:184
+#: source/store/derivation/outputs/input-address.md:185
 msgid ""
 "Masking is, mathematically, a quotient, in reference to quotient types or "
 "sets: what it discards is exactly what we want two derivations to be allowed "
@@ -395,36 +399,36 @@ msgid ""
 "this equivalence relation directly, by working bottom up."
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:188
+#: source/store/derivation/outputs/input-address.md:189
 msgid ""
 "We start by defining an equivalence relation on first-order output deriving "
 "paths that refer content-addressed derivation outputs. Two such paths are "
 "equivalent if they refer to the same store object:"
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:190
+#: source/store/derivation/outputs/input-address.md:191
 msgid ""
 "\\\\\\[ \\\\begin{prooftree} \\\\AxiomC{$d\\_1$ is content-addressing} \\"
 "\\AxiomC{$d\\_2$ is content-addressing} \\\\AxiomC{$ {}^\\*(\\text{path}"
-"(d\\_1), o\\_1) = {}^\\*(\\text{path}(d\\_2), o\\_2) $} \\"
-"\\TrinaryInfC{$(\\text{path}(d\\_1), o\\_1) \\\\,\\\\sim\\_{\\\\mathrm{CA}}\\"
-"\\, (d\\_2, o\\_2)$} \\\\end{prooftree} \\\\\\]"
+"(d\\_1), o\\_1) = {}^\\*(\\text{path}(d\\_2), o\\_2) $} \\\\TrinaryInfC{$"
+"(\\text{path}(d\\_1), o\\_1) \\\\,\\\\sim\\_{\\\\mathrm{CA}}\\\\, (d\\_2, "
+"o\\_2)$} \\\\end{prooftree} \\\\\\]"
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:203
+#: source/store/derivation/outputs/input-address.md:204
 msgid ""
 "where \\\\({}^\\*(s, o)\\\\) denotes the store object that the output "
 "deriving path refers to."
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:205
+#: source/store/derivation/outputs/input-address.md:206
 msgid ""
 "We will also need the following construction to lift any equivalence "
-"relation on \\\\(X\\\\) to an equivalence relation on (finite) sets of \\"
-"\\(X\\\\) (in short, \\\\(\\\\mathcal{P}(X)\\\\)):"
+"relation on \\\\(X\\\\) to an equivalence relation on (finite) sets of \\\\"
+"(X\\\\) (in short, \\\\(\\\\mathcal{P}(X)\\\\)):"
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:207
+#: source/store/derivation/outputs/input-address.md:208
 msgid ""
 "\\\\\\[ \\\\begin{prooftree} \\\\AxiomC{$\\\\forall a \\\\in A. \\\\exists b "
 "\\\\in B. a \\\\,\\\\sim\\_X\\\\, b$} \\\\AxiomC{$\\\\forall b \\\\in B. \\"
@@ -432,7 +436,7 @@ msgid ""
 "\\sim\\_{\\\\mathcal{P}(X)}\\\\, B$} \\\\end{prooftree} \\\\\\]"
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:215
+#: source/store/derivation/outputs/input-address.md:216
 msgid ""
 "Now we can define the equivalence relation \\\\(\\\\sim\\_\\\\mathrm{IA}\\"
 "\\) on input-addressed derivation outputs. Two input-addressed outputs are "
@@ -441,7 +445,7 @@ msgid ""
 "the same:"
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:217
+#: source/store/derivation/outputs/input-address.md:218
 msgid ""
 "\\\\\\[ \\\\begin{prooftree} \\\\AxiomC{$d\\_1$ is input-addressing} \\"
 "\\AxiomC{$d\\_2$ is input-addressing} \\\\AxiomC{$d\\_1 \\\\,\\\\sim\\_{\\"
@@ -450,7 +454,7 @@ msgid ""
 "\\mathrm{IA}}\\\\, (\\text{path}(d\\_2), o\\_2)$} \\\\end{prooftree} \\\\\\]"
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:227
+#: source/store/derivation/outputs/input-address.md:228
 msgid ""
 "And now we can define \\\\(\\\\sim\\_{\\\\mathrm{IADrv}}\\\\). Two input-"
 "addressed derivations are equivalent if their content-addressed inputs are "
@@ -458,26 +462,26 @@ msgid ""
 "otherwise equal:"
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:232
+#: source/store/derivation/outputs/input-address.md:233
 msgid ""
 "\\\\\\[ \\\\begin{prooftree} \\\\alwaysNoLine \\\\AxiomC{$ \\"
 "\\mathrm{caInputs}(d\\_1) \\\\,\\\\sim\\_{\\\\mathcal{P}(\\\\mathrm{CA})}\\"
 "\\, \\\\mathrm{caInputs}(d\\_2) $} \\\\AxiomC{$ \\\\mathrm{iaInputs}(d\\_1) "
 "\\\\,\\\\sim\\_{\\\\mathcal{P}(\\\\mathrm{IA})}\\\\, \\\\mathrm{iaInputs}"
-"(d\\_2) $} \\\\BinaryInfC{$ d\\_1\\left\\[\\\\mathrm{inputDrvOutputs} := \\"
-"\\{\\\\}\\right\\] = d\\_2\\left\\[\\\\mathrm{inputDrvOutputs} := \\\\{\\"
-"\\}\\right\\] $} \\\\alwaysSingleLine \\\\UnaryInfC{$d\\_1 \\\\,\\\\sim\\_{\\"
+"(d\\_2) $} \\\\BinaryInfC{$ d\\_1\\left\\[\\\\mathrm{inputDrvOutputs} := \\\\"
+"{\\\\}\\right\\] = d\\_2\\left\\[\\\\mathrm{inputDrvOutputs} := \\\\{\\\\}"
+"\\right\\] $} \\\\alwaysSingleLine \\\\UnaryInfC{$d\\_1 \\\\,\\\\sim\\_{\\"
 "\\mathrm{IADrv}}\\\\, d\\_2$} \\\\end{prooftree} \\\\\\]"
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:255
+#: source/store/derivation/outputs/input-address.md:256
 msgid ""
 "where \\\\(\\\\mathrm{caInputs}(d)\\\\) returns the content-addressed inputs "
 "of \\\\(d\\\\) and \\\\(\\\\mathrm{iaInputs}(d)\\\\) returns the input-"
 "addressed inputs."
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:259
+#: source/store/derivation/outputs/input-address.md:260
 msgid ""
 "An astute reader might notice that that nowhere does `inputSrcs` enter into "
 "these definitions. That means that replacing an input derivation with its "
@@ -488,7 +492,7 @@ msgid ""
 "relation to address this."
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:263
+#: source/store/derivation/outputs/input-address.md:264
 msgid ""
 "\\\\(\\\\sim\\_\\\\mathrm{Drv}\\\\) from [derivation resolution](../../../"
 "store/resolution.md) is such an equivalence relation. It is coarser than "
@@ -498,7 +502,7 @@ msgid ""
 "derivations whose `inputDrvOutputs` have been rewritten into `inputSrcs`."
 msgstr ""
 
-#: source/store/derivation/outputs/input-address.md:267
+#: source/store/derivation/outputs/input-address.md:268
 msgid ""
 "Input-addressing downstream of content addressing, as described above, "
 "anticipates this. Since a content-addressed input contributes only its "
